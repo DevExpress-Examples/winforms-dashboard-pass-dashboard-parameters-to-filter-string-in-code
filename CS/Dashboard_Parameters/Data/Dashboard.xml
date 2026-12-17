@@ -4,12 +4,11 @@
   <DataSources>
     <SqlDataSource ComponentName="dataSource1">
       <Name>SQL Data Source 1</Name>
-      <Connection Name="nwindConnection" ProviderKey="Access97">
+      <Connection Name="nwindConnection" ProviderKey="SQLite">
         <Parameters>
-          <Parameter Name="database" Value="..\..\Data\nwind.mdb" />
+          <Parameter Name="database" Value="..\..\Data\nwind.db" />
           <Parameter Name="read only" Value="1" />
           <Parameter Name="generateConnectionHelper" Value="false" />
-          <Parameter Name="userid" Value="" />
           <Parameter Name="password" Value="" />
         </Parameters>
       </Connection>
@@ -25,8 +24,8 @@
           <Column Name="UnitPrice" />
           <Column Name="Quantity" />
           <Column Name="Discount" />
-          <Column Name="Extended Price" />
-          <Column Name="Sales Person" />
+          <Column Name="ExtendedPrice" />
+          <Column Name="FullName" />
         </Table>
       </Query>
       <Query Type="TableQuery" Name="Categories">
@@ -52,8 +51,8 @@
             <Field Name="UnitPrice" Type="Decimal" />
             <Field Name="Quantity" Type="Int16" />
             <Field Name="Discount" Type="Single" />
-            <Field Name="Extended Price" Type="Decimal" />
-            <Field Name="Sales Person" Type="String" />
+            <Field Name="ExtendedPrice" Type="Decimal" />
+            <Field Name="FullName" Type="String" />
           </View>
         </DataSet>
       </ResultSchema>
@@ -64,7 +63,7 @@
       <DataItems>
         <Dimension DataMember="CategoryName" Name="Category" UniqueName="DataItem0" />
         <Dimension DataMember="ProductName" Name="Product" UniqueName="DataItem1" />
-        <Measure DataMember="Extended Price" Name="Extended Price" UniqueName="DataItem2" />
+        <Measure DataMember="ExtendedPrice" Name="ExtendedPrice" UniqueName="DataItem2" />
       </DataItems>
       <FormatRules>
         <GridItemFormatRule Name="FormatRule 1" DataItem="DataItem2">
@@ -90,7 +89,7 @@
       <DataItems>
         <Measure DataMember="Quantity" UniqueName="DataItem1" />
         <Dimension DataMember="CategoryName" UniqueName="DataItem0" />
-        <Dimension DataMember="Sales Person" UniqueName="DataItem2" />
+        <Dimension DataMember="FullName" UniqueName="DataItem2" />
       </DataItems>
       <SeriesDimensions>
         <SeriesDimension UniqueName="DataItem0" />
